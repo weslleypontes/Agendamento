@@ -7,10 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Entities\Agendamentos\" />
     <Folder Include="Entities\Financeiro\" />
     <Folder Include="Entities\Seguranca\" />
-    <Folder Include="Enums\" />
   </ItemGroup>
 
 </Project>

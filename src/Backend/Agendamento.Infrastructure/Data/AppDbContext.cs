@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Agendamento.Domain.Entities.Empresas;
 using Agendamento.Domain.Entities.Clientes;
 using Agendamento.Domain.Entities.Profissionais;
+using Agendamento.Domain.Entities.Agendamentos;
 
 namespace Agendamento.Infrastructure.Data;
 
@@ -58,6 +59,13 @@ public class AppDbContext : IdentityUserContext<UsuarioIdentity, Guid>
 
     public DbSet<ProfissionalUsuario> ProfissionaisUsuarios
         => Set<ProfissionalUsuario>();
+
+    //Agendamentos
+    public DbSet<Agendamento.Domain.Entities.Agendamentos.Agendamento> Agendamentos
+    => Set<Agendamento.Domain.Entities.Agendamentos.Agendamento>();
+
+    public DbSet<ItemAgendamento> ItensAgendamento
+        => Set<ItemAgendamento>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
