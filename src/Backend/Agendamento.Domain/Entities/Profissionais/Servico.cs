@@ -1,5 +1,6 @@
 ﻿
 using Agendamento.Domain.Entities.Empresas;
+using Agendamento.Domain.Entities.Agendamentos;
 
 namespace Agendamento.Domain.Entities.Profissionais;
 
@@ -29,4 +30,7 @@ public class Servico
     // Profissionais habilitados para executar o serviço
     public ICollection<ProfissionalServico> Profissionais
     { get; set; } = new List<ProfissionalServico>();
+
+    public ICollection<ItemAgendamento> ItensAgendamento { get; set; }
+    = new List<ItemAgendamento>();
 }

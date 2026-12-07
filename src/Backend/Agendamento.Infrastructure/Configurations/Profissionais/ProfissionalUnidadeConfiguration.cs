@@ -22,6 +22,16 @@ public class ProfissionalUnidadeConfiguration
         builder.HasAlternateKey(pu => new { pu.EmpresaId, pu.Id })
             .HasName("AK_ProfissionalUnidade_EmpresaId_Id");
 
+        // Chave alternativa para identificar o vínculo
+        // do profissional com uma unidade específica
+        builder.HasAlternateKey(pu => new
+        {
+            pu.EmpresaId,
+            pu.UnidadeId,
+            pu.Id
+        })
+        .HasName("AK_ProfissionalUnidade_Empresa_Unidade_Id");
+
         // Empresa
         builder.Property(pu => pu.EmpresaId)
             .IsRequired();
