@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Agendamento.Domain.Entities.Empresas;
 using Agendamento.Domain.Entities.Clientes;
+using Agendamento.Domain.Entities.Profissionais;
 
 namespace Agendamento.Infrastructure.Data;
 
@@ -15,6 +16,7 @@ public class AppDbContext : IdentityUserContext<UsuarioIdentity, Guid>
     {
     }
 
+    // Empresa e Unidades
     public DbSet<Empresa> Empresas => Set<Empresa>();
 
     public DbSet<Unidade> Unidades => Set<Unidade>();
@@ -34,8 +36,28 @@ public class AppDbContext : IdentityUserContext<UsuarioIdentity, Guid>
 
     public DbSet<AuditoriaEmpresa> AuditoriasEmpresa
         => Set<AuditoriaEmpresa>();
-
+    //Clientes
     public DbSet<Cliente> Clientes => Set<Cliente>();
+
+    // Profissionais e Serviços
+    public DbSet<Profissional> Profissionais => Set<Profissional>();
+
+    public DbSet<ProfissionalUnidade> ProfissionaisUnidades
+        => Set<ProfissionalUnidade>();
+
+    public DbSet<Servico> Servicos => Set<Servico>();
+
+    public DbSet<ProfissionalServico> ProfissionaisServicos
+        => Set<ProfissionalServico>();
+
+    public DbSet<DisponibilidadeProfissional> DisponibilidadesProfissionais
+        => Set<DisponibilidadeProfissional>();
+
+    public DbSet<BloqueioProfissional> BloqueiosProfissionais
+        => Set<BloqueioProfissional>();
+
+    public DbSet<ProfissionalUsuario> ProfissionaisUsuarios
+        => Set<ProfissionalUsuario>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
