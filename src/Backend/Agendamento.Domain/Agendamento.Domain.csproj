@@ -7,7 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Entities\Financeiro\" />
     <Folder Include="Entities\Seguranca\" />
   </ItemGroup>
 
