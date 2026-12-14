@@ -16,6 +16,8 @@ public class LancamentoFinanceiro
 
     public Guid? AgendamentoId { get; set; }
 
+    public Guid? DespesaRecorrenteId { get; set; }
+
     public TipoLancamentoFinanceiro Tipo { get; set; }
 
     public StatusLancamentoFinanceiro Status { get; set; }

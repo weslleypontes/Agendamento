@@ -36,6 +36,14 @@ public class AgendamentoConfiguration
         })
         .HasName("AK_Agendamento_EmpresaId_Id");
 
+        builder.HasAlternateKey(a => new
+        {
+            a.EmpresaId,
+            a.UnidadeId,
+            a.Id
+        })
+        .HasName("AK_Agendamento_Empresa_Unidade_Id");
+
         // Empresa
         builder.Property(a => a.EmpresaId)
             .IsRequired();
