@@ -1,6 +1,7 @@
 ﻿
-using Agendamento.Domain.Entities.Financeiro;
 using Agendamento.Domain.Entities.Empresas;
+using Agendamento.Domain.Entities.Financeiro;
+using Agendamento.Domain.Enums.Financeiro;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -11,36 +12,7 @@ public class LancamentoFinanceiroConfiguration
 {
     public void Configure(EntityTypeBuilder<LancamentoFinanceiro> builder)
     {
-        builder.ToTable("LancamentoFinanceiro", table =>
-        {
-            table.HasCheckConstraint(
-                "CK_LancamentoFinanceiro_Tipo",
-                "[Tipo] IN (1, 2)");
-
-            table.HasCheckConstraint(
-                "CK_LancamentoFinanceiro_Status",
-                "[Status] BETWEEN 1 AND 5");
-
-            table.HasCheckConstraint(
-                "CK_LancamentoFinanceiro_Valor",
-                "[Valor] > 0");
-
-            table.HasCheckConstraint(
-                "CK_LancamentoFinanceiro_Descricao",
-                "LEN(LTRIM(RTRIM([Descricao]))) > 0");
-
-            table.HasCheckConstraint(
-                "CK_LancamentoFinanceiro_Status_Tipo",
-                "([Tipo] = 1 AND [Status] IN (1, 3, 4, 5)) OR " +
-                "([Tipo] = 2 AND [Status] IN (1, 2, 4, 5))");
-
-            table.HasCheckConstraint(
-                "CK_LancamentoFinanceiro_Origem",
-                "([AgendamentoId] IS NULL OR " +
-                "([Tipo] = 1 AND [DespesaRecorrenteId] IS NULL)) AND " +
-                "([DespesaRecorrenteId] IS NULL OR " +
-                "([Tipo] = 2 AND [AgendamentoId] IS NULL))");
-        });
+        builder.ToTable("LancamentoFinanceiro");
 
         builder.HasKey(l => l.Id);
 
@@ -124,9 +96,10 @@ public class LancamentoFinanceiroConfiguration
             .IsRequired();
 
         builder.Property(l => l.Status)
-            .HasConversion<byte>()
-            .HasDefaultValue((byte)1)
-            .IsRequired();
+    .HasConversion<byte>()
+    .HasDefaultValue(StatusLancamentoFinanceiro.Pendente)
+    .HasSentinel((StatusLancamentoFinanceiro)0)
+    .IsRequired();
 
         builder.Property(l => l.Descricao)
             .HasMaxLength(200)

@@ -10,24 +10,7 @@ public class DespesaRecorrenteConfiguration
 {
     public void Configure(EntityTypeBuilder<DespesaRecorrente> builder)
     {
-        builder.ToTable("DespesaRecorrente", table =>
-        {
-            table.HasCheckConstraint(
-                "CK_DespesaRecorrente_Valor",
-                "[Valor] > 0");
-
-            table.HasCheckConstraint(
-                "CK_DespesaRecorrente_Periodicidade",
-                "[Periodicidade] BETWEEN 1 AND 7");
-
-            table.HasCheckConstraint(
-                "CK_DespesaRecorrente_Datas",
-                "[DataFim] IS NULL OR [DataFim] >= [DataInicio]");
-
-            table.HasCheckConstraint(
-                "CK_DespesaRecorrente_Descricao",
-                "LEN(LTRIM(RTRIM([Descricao]))) > 0");
-        });
+        builder.ToTable("DespesaRecorrente");
 
         builder.HasKey(d => d.Id);
 

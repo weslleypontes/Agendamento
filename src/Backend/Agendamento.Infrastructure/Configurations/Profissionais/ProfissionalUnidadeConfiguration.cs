@@ -18,12 +18,15 @@ public class ProfissionalUnidadeConfiguration
         builder.Property(pu => pu.Id)
             .ValueGeneratedOnAdd();
 
-        // Chave alternativa para relacionamentos futuros
-        builder.HasAlternateKey(pu => new { pu.EmpresaId, pu.Id })
-            .HasName("AK_ProfissionalUnidade_EmpresaId_Id");
+        // Chave alternativa para relacionamentos compostos
+        builder.HasAlternateKey(pu => new
+        {
+            pu.EmpresaId,
+            pu.Id
+        })
+        .HasName("AK_ProfissionalUnidade_EmpresaId_Id");
 
-        // Chave alternativa para identificar o vínculo
-        // do profissional com uma unidade específica
+        // Chave alternativa para identificar o vínculo por unidade
         builder.HasAlternateKey(pu => new
         {
             pu.EmpresaId,
@@ -32,28 +35,44 @@ public class ProfissionalUnidadeConfiguration
         })
         .HasName("AK_ProfissionalUnidade_Empresa_Unidade_Id");
 
-        // Empresa
+        // Identificadores
         builder.Property(pu => pu.EmpresaId)
             .IsRequired();
 
-        // Profissional
         builder.Property(pu => pu.ProfissionalId)
             .IsRequired();
 
-        builder.HasOne(pu => pu.Profissional)
-            .WithMany(p => p.Unidades)
-            .HasForeignKey(pu => new { pu.EmpresaId, pu.ProfissionalId })
-            .HasPrincipalKey(p => new { p.EmpresaId, p.Id })
-            .OnDelete(DeleteBehavior.Restrict);
-
-        // Unidade
         builder.Property(pu => pu.UnidadeId)
             .IsRequired();
 
+        // Relacionamento com Profissional
+        builder.HasOne(pu => pu.Profissional)
+            .WithMany(p => p.Unidades)
+            .HasForeignKey(pu => new
+            {
+                pu.EmpresaId,
+                pu.ProfissionalId
+            })
+            .HasPrincipalKey(p => new
+            {
+                p.EmpresaId,
+                p.Id
+            })
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Relacionamento com Unidade
         builder.HasOne(pu => pu.Unidade)
             .WithMany(u => u.Profissionais)
-            .HasForeignKey(pu => new { pu.EmpresaId, pu.UnidadeId })
-            .HasPrincipalKey(u => new { u.EmpresaId, u.Id })
+            .HasForeignKey(pu => new
+            {
+                pu.EmpresaId,
+                pu.UnidadeId
+            })
+            .HasPrincipalKey(u => new
+            {
+                u.EmpresaId,
+                u.Id
+            })
             .OnDelete(DeleteBehavior.Restrict);
 
         // Controle
@@ -61,6 +80,7 @@ public class ProfissionalUnidadeConfiguration
             .HasDefaultValue(true)
             .IsRequired();
 
+        // Datas
         builder.Property(pu => pu.DataCadastro)
             .HasColumnType("datetime2(0)")
             .HasDefaultValueSql("SYSUTCDATETIME()")
@@ -69,25 +89,24 @@ public class ProfissionalUnidadeConfiguration
         builder.Property(pu => pu.DataAtualizacao)
             .HasColumnType("datetime2(0)");
 
-        // Impede duplicidade do vínculo
+        // Índices
         builder.HasIndex(pu => new
         {
             pu.EmpresaId,
             pu.ProfissionalId,
             pu.UnidadeId
         })
-            .IsUnique()
-            .HasDatabaseName(
-                "UX_ProfissionalUnidade_Empresa_Profissional_Unidade");
+        .IsUnique()
+        .HasDatabaseName(
+            "UX_ProfissionalUnidade_Empresa_Profissional_Unidade");
 
-        // Índices auxiliares
         builder.HasIndex(pu => new
         {
             pu.EmpresaId,
             pu.UnidadeId,
             pu.Ativo
         })
-            .HasDatabaseName(
-                "IX_ProfissionalUnidade_Empresa_Unidade_Ativo");
+        .HasDatabaseName(
+            "IX_ProfissionalUnidade_Empresa_Unidade_Ativo");
     }
 }

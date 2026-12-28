@@ -56,6 +56,7 @@ public class ConfiguracaoAgendamentoConfiguration
             .IsRequired();
 
         builder.Property(c => c.AntecedenciaMaximaDias)
+            .HasDefaultValue(90)
             .IsRequired();
 
         // Intervalo entre atendimentos

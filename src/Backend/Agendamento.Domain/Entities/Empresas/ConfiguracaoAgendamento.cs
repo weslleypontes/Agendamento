@@ -9,7 +9,7 @@ public class ConfiguracaoAgendamento
 
     public int AntecedenciaMinimaHoras { get; set; } = 0;
 
-    public int AntecedenciaMaximaDias { get; set; }
+    public int AntecedenciaMaximaDias { get; set; } = 90;
 
     public int IntervaloEntreAtendimentosMinutos { get; set; } = 0;
 

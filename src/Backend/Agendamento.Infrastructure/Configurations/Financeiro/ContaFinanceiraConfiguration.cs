@@ -10,12 +10,7 @@ public class ContaFinanceiraConfiguration
 {
     public void Configure(EntityTypeBuilder<ContaFinanceira> builder)
     {
-        builder.ToTable("ContaFinanceira", table =>
-        {
-            table.HasCheckConstraint(
-                "CK_ContaFinanceira_Nome",
-                "LEN(LTRIM(RTRIM([Nome]))) > 0");
-        });
+        builder.ToTable("ContaFinanceira");
 
         builder.HasKey(c => c.Id);
 
@@ -69,6 +64,6 @@ public class ContaFinanceiraConfiguration
             c.UnidadeId,
             c.Id
         })
-           .HasName("AK_ContaFinanceira_Empresa_Unidade_Id");
+            .HasName("AK_ContaFinanceira_Empresa_Unidade_Id");
     }
 }

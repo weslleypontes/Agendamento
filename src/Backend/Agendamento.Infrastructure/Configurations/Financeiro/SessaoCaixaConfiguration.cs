@@ -1,6 +1,7 @@
 ﻿
-using Agendamento.Domain.Entities.Financeiro;
 using Agendamento.Domain.Entities.Empresas;
+using Agendamento.Domain.Entities.Financeiro;
+using Agendamento.Domain.Enums.Financeiro;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -11,39 +12,7 @@ public class SessaoCaixaConfiguration
 {
     public void Configure(EntityTypeBuilder<SessaoCaixa> builder)
     {
-        builder.ToTable("SessaoCaixa", table =>
-        {
-            table.HasCheckConstraint(
-                "CK_SessaoCaixa_Status",
-                "[Status] IN (1, 2)");
-
-            table.HasCheckConstraint(
-                "CK_SessaoCaixa_ValorAbertura",
-                "[ValorAbertura] >= 0");
-
-            table.HasCheckConstraint(
-                "CK_SessaoCaixa_ValorFechamento",
-                "[ValorFechamento] IS NULL OR [ValorFechamento] >= 0");
-
-            table.HasCheckConstraint(
-                "CK_SessaoCaixa_ValorEsperado",
-                "[ValorEsperado] IS NULL OR [ValorEsperado] >= 0");
-
-            table.HasCheckConstraint(
-                "CK_SessaoCaixa_Datas",
-                "[DataFechamento] IS NULL OR [DataFechamento] >= [DataAbertura]");
-
-            table.HasCheckConstraint(
-                "CK_SessaoCaixa_Status_DataFechamento",
-                "([Status] = 1 " +
-                "AND [DataFechamento] IS NULL " +
-                "AND [ValorFechamento] IS NULL " +
-                "AND [ValorEsperado] IS NULL) OR " +
-                "([Status] = 2 " +
-                "AND [DataFechamento] IS NOT NULL " +
-                "AND [ValorFechamento] IS NOT NULL " +
-                "AND [ValorEsperado] IS NOT NULL)");
-        });
+        builder.ToTable("SessaoCaixa");
 
         builder.HasKey(s => s.Id);
 
@@ -104,9 +73,10 @@ public class SessaoCaixaConfiguration
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.Property(s => s.Status)
-            .HasConversion<byte>()
-            .HasDefaultValue((byte)1)
-            .IsRequired();
+    .HasConversion<byte>()
+    .HasDefaultValue(StatusSessaoCaixa.Aberto)
+    .HasSentinel((StatusSessaoCaixa)0)
+    .IsRequired();
 
         builder.Property(s => s.ValorAbertura)
             .HasColumnType("decimal(18,2)")

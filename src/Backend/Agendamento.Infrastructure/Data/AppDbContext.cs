@@ -7,6 +7,7 @@ using Agendamento.Domain.Entities.Clientes;
 using Agendamento.Domain.Entities.Profissionais;
 using Agendamento.Domain.Entities.Agendamentos;
 using Agendamento.Domain.Entities.Financeiro;
+using Agendamento.Domain.Entities.Seguranca;
 
 namespace Agendamento.Infrastructure.Data;
 
@@ -86,6 +87,20 @@ public class AppDbContext : IdentityUserContext<UsuarioIdentity, Guid>
 
     public DbSet<DespesaRecorrente> DespesasRecorrentes
         => Set<DespesaRecorrente>();
+
+    //Segurança
+    public DbSet<UsuarioEmpresa> UsuariosEmpresas => Set<UsuarioEmpresa>();
+
+    public DbSet<UsuarioUnidade> UsuariosUnidades => Set<UsuarioUnidade>();
+
+    public DbSet<Perfil> Perfis => Set<Perfil>();
+
+    public DbSet<UsuarioPerfil> UsuariosPerfis => Set<UsuarioPerfil>();
+
+    public DbSet<Permissao> Permissoes => Set<Permissao>();
+
+    public DbSet<PerfilPermissao> PerfisPermissoes => Set<PerfilPermissao>();
+
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

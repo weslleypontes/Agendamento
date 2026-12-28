@@ -1,6 +1,7 @@
 ﻿using Agendamento.Domain.Entities.Clientes;
 using Agendamento.Domain.Entities.Empresas;
 using Agendamento.Domain.Entities.Profissionais;
+using Agendamento.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -124,10 +125,13 @@ public class AgendamentoConfiguration
             .IsRequired();
 
         // Status
+        // Status
         builder.Property(a => a.Status)
             .HasConversion<byte>()
             .HasColumnType("tinyint")
-            .HasDefaultValue((byte)1)
+            .HasDefaultValue(
+                Agendamento.Domain.Enums.StatusAgendamento.Pendente)
+            .HasSentinel((StatusAgendamento)0)
             .IsRequired();
 
         // Observações

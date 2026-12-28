@@ -1,5 +1,6 @@
 ﻿
 using Agendamento.Domain.Entities.Empresas;
+using Agendamento.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -28,7 +29,13 @@ public class AuditoriaEmpresaConfiguration
             .OnDelete(DeleteBehavior.Restrict);
 
         // Usuário responsável pela alteração
-        builder.Property(a => a.UsuarioId);
+        builder.Property(a => a.UsuarioId)
+            .IsRequired(false);
+
+        builder.HasOne<UsuarioIdentity>()
+            .WithMany()
+            .HasForeignKey(a => a.UsuarioId)
+            .OnDelete(DeleteBehavior.Restrict);
 
         // Dados da alteração
         builder.Property(a => a.CampoAlterado)

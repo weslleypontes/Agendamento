@@ -10,16 +10,7 @@ public class CategoriaFinanceiraConfiguration
 {
     public void Configure(EntityTypeBuilder<CategoriaFinanceira> builder)
     {
-        builder.ToTable("CategoriaFinanceira", table =>
-        {
-            table.HasCheckConstraint(
-                "CK_CategoriaFinanceira_Nome",
-                "LEN(LTRIM(RTRIM([Nome]))) > 0");
-
-            table.HasCheckConstraint(
-                "CK_CategoriaFinanceira_Tipo",
-                "[Tipo] IN (1, 2)");
-        });
+        builder.ToTable("CategoriaFinanceira");
 
         builder.HasKey(c => c.Id);
 

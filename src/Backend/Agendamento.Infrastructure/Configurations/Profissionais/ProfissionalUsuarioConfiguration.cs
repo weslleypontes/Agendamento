@@ -56,7 +56,7 @@ public class ProfissionalUsuarioConfiguration
             .HasDefaultValueSql("SYSUTCDATETIME()")
             .IsRequired();
 
-        // Garante apenas um usuário por profissional em cada empresa
+        // Um usuário por profissional em cada empresa
         builder.HasIndex(pu => new
         {
             pu.EmpresaId,
@@ -66,8 +66,7 @@ public class ProfissionalUsuarioConfiguration
         .HasDatabaseName(
             "UX_ProfissionalUsuario_Empresa_Profissional");
 
-        // Impede que o mesmo usuário seja vinculado
-        // a dois profissionais diferentes na mesma empresa
+        // Um profissional por usuário em cada empresa
         builder.HasIndex(pu => new
         {
             pu.EmpresaId,
@@ -77,7 +76,7 @@ public class ProfissionalUsuarioConfiguration
         .HasDatabaseName(
             "UX_ProfissionalUsuario_Empresa_Usuario");
 
-        // Índice para localizar profissionais vinculados a um usuário
+        // Consulta por usuário
         builder.HasIndex(pu => pu.UsuarioId)
             .HasDatabaseName("IX_ProfissionalUsuario_UsuarioId");
     }

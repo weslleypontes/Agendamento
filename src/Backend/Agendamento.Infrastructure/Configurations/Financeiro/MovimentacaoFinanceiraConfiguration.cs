@@ -11,16 +11,7 @@ public class MovimentacaoFinanceiraConfiguration
 {
     public void Configure(EntityTypeBuilder<MovimentacaoFinanceira> builder)
     {
-        builder.ToTable("MovimentacaoFinanceira", table =>
-        {
-            table.HasCheckConstraint(
-                "CK_MovimentacaoFinanceira_FormaPagamento",
-                "[FormaPagamento] BETWEEN 1 AND 7");
-
-            table.HasCheckConstraint(
-                "CK_MovimentacaoFinanceira_Valor",
-                "[Valor] > 0");
-        });
+        builder.ToTable("MovimentacaoFinanceira");
 
         builder.HasKey(m => m.Id);
 
