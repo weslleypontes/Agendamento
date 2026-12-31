@@ -2,6 +2,7 @@
 using Agendamento.Application.Interfaces.Empresas;
 using Agendamento.Application.Models.Empresas;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Agendamento.API.Controllers.Empresas;
 
@@ -17,6 +18,7 @@ public sealed class EmpresasController : ControllerBase
     }
 
     [HttpPost]
+    //[AllowAnonymous]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]

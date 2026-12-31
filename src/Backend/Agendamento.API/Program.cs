@@ -1,4 +1,4 @@
-
+﻿
 using System.Text;
 
 using Agendamento.Infrastructure.Configurations;
@@ -26,6 +26,14 @@ using Agendamento.API.Authorization;
 using Microsoft.AspNetCore.Authorization;
 
 using Microsoft.OpenApi;
+
+using Agendamento.Application.Interfaces.Usuarios;
+using Agendamento.Application.Validators.Usuarios;
+using Agendamento.Infrastructure.Services.Usuarios;
+
+using Agendamento.Application.Interfaces.Clientes;
+using Agendamento.Application.Validators.Clientes;
+using Agendamento.Infrastructure.Services.Clientes;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -178,9 +186,18 @@ builder.Services.AddScoped<CriarEmpresaValidator>();
 builder.Services.AddScoped<
     IEmpresaService,
     EmpresaService>();
+// Serviços de usuários
+builder.Services.AddScoped<CriarUsuarioValidator>();
+builder.Services.AddScoped<IUsuarioService, UsuarioService>();
 
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 builder.Services.AddScoped<IAutenticacaoService, AutenticacaoService>();
+builder.Services.AddScoped<AtualizarUsuarioValidator>();
+
+// Serviços de clientes
+builder.Services.AddScoped<CriarClienteValidator>();
+builder.Services.AddScoped<AtualizarClienteValidator>();
+builder.Services.AddScoped<IClienteService, ClienteService>();
 
 var app = builder.Build();
 
@@ -203,6 +220,15 @@ app.UseHttpsRedirection();
 // A autenticação deve vir antes da autorização.
 app.UseAuthentication();
 app.UseAuthorization();
+
+// Inicialização do catálogo de segurança.
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    var segurancaInicializacao = scope.ServiceProvider
+        .GetRequiredService<ISegurancaInicializacaoService>();
+
+    await segurancaInicializacao.InicializarAsync();
+}
 
 app.MapControllers();
 
